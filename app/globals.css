@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #050505;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Custom Premium Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1a1a20;
+    border-radius: 4px;
+    border: 2px solid #050505;
+    transition: background 0.3s ease;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C89B3C;
+  }
+}
+
+@layer utilities {
+  /* Luxury Glassmorphism */
+  .glass-nav {
+    background: rgba(10, 10, 12, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-card {
+    background: rgba(10, 10, 12, 0.5);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  .glass-card-hover {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .glass-card-hover:hover {
+    background: rgba(10, 10, 12, 0.65);
+    border-color: rgba(200, 155, 60, 0.3); /* Burnt Gold glow */
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px 0 rgba(200, 155, 60, 0.08);
+  }
+
+  /* Warm radial lights behind motorcycle */
+  .ambient-glow {
+    background: radial-gradient(
+      circle 600px at center,
+      rgba(200, 155, 60, 0.12) 0%,
+      rgba(122, 90, 53, 0.05) 50%,
+      rgba(5, 5, 5, 0) 100%
+    );
+  }
+
+  /* Tech grid background overlay */
+  .tech-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+  }
+
+  /* Premium gold gradient text */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #FFF 30%, #C89B3C 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-silver {
+    background: linear-gradient(135deg, #FFF 40%, #C5C5C5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Custom keyframes for hardware details pulse */
+@keyframes tech-pulse {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+}
+
+.tech-dot-pulse {
+  animation: tech-pulse 3s infinite ease-in-out;
+}
